@@ -1,4 +1,4 @@
-"""Sinkhorn-Iteration im Stapel (numpy, float64) und die fünf Verwendungen des Worts „Sinkhorn-Distanz“ (V-a bis V-e).
+"""Sinkhorn-Iteration im Stapel (numpy, float64) und fünf Größen rund um die „Sinkhorn-Distanz“ (V-a bis V-e).
 
 Gerechnet wird die naive Form im Kern-Bereich: K = exp(−C/ε), Start u = v = 1, abwechselnd v = b / (Kᵀu) und u = a / (K v). Ein Durchlauf sind **zwei Matrix-Vektor-Produkte**.
 Abbruch je Paar, sobald der Zeilenfehler (L1-Abstand der Zeilensummen des Plans zur Randverteilung a) unter `tol` liegt; das Paar wird danach eingefroren (das Ergebnis eines

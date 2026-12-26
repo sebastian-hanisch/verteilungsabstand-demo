@@ -2,7 +2,7 @@
 Sebastian Hanisch - Operations Research und Machine Learning
 
 Ein Abstand misst, wie weit zwei Verteilungen auseinanderliegen: Diese Annahme wird an Tagesprofilen (Nachfrage über 24 Stunden) geprüft. Fünf Experimente: Verschiebung (W1, TV, KS, JS, KL),
-Raster (Treppe), Histogramm ohne Unterschied, Distanz oder Divergenz („Sinkhorn-Distanz“ in fünf Verwendungen) und Prognosebewertung.
+Raster (Treppe), Histogramm ohne Unterschied, Distanz oder Divergenz (fünf Größen rund um die „Sinkhorn-Distanz“) und Prognosebewertung.
 Aufbau und Regeln stehen im DEMO-PLAYBOOK.md (§2).
 
 Lauffähig mit: streamlit run app.py
@@ -87,7 +87,7 @@ st.markdown(
     """
 Ein **Abstand** (englisch distance) zwischen zwei Verteilungen soll sagen, wie weit sie auseinanderliegen. Diese Annahme prüft die Demo an **Tagesprofilen**: der Verteilung der Nachfrage über 24 Stunden,
 auf einem Raster von Zellen. Verglichen werden der **Wasserstein-Abstand** (englisch Wasserstein distance, W1 und W2²), der **Totalvariationsabstand** (TV), der **Kolmogorov-Smirnov-Abstand** (KS),
-die **Kullback-Leibler-Divergenz** (KL) und die **Jensen-Shannon-Divergenz** (JS), dazu das Wort **„Sinkhorn-Distanz“**, das fünf verschiedene Größen meint (V-a bis V-e). Die Annahme gilt für W1 bei einer
+die **Kullback-Leibler-Divergenz** (KL) und die **Jensen-Shannon-Divergenz** (JS), dazu fünf Größen, die unter Namen wie **„Sinkhorn-Distanz“** oder verwandten laufen (V-a bis V-e). Die Annahme gilt für W1 bei einer
 Verschiebung (der Wert wächst mit der Verschiebung: beim Kasten und bei zwei Spitzen auf der Geraden, auf dem Kreis bei zwei Spitzen nicht immer), nicht für TV, KS und JS (beim Kasten sättigen sie, bei zwei Spitzen
 steigen sie und fallen wieder) und nicht für KL (beim Kasten wird sie unendlich, bei zwei Spitzen hängt sie an der Glättung), und sie gilt auf dem Raster nur mit der Rasterweite im Blick.
 
@@ -100,7 +100,7 @@ Gezählt wird in Paaren, Verteilungen und Zufalls-Seeds; der Aufwand der Sinkhor
 with st.expander("💬 In einfachen Worten"):
     st.markdown(
         """
-Zwei Tagesprofile der Nachfrage sind fast gleich, das zweite nur um einige Stunden verschoben. Wie weit liegen sie auseinander? Die Demo stellt dieselbe Verschiebung mehreren **Maßen** gegenüber. Manche zählen nur, wie viel an derselben Stelle übereinanderliegt. Bei zwei Rechteckprofilen zeigen sie, sobald nichts mehr übereinanderliegt, bei jeder weiteren Verschiebung denselben Wert; bei zwei Hügeln steigen sie und fallen wieder. Der **Wasserstein-Abstand** fragt dagegen, wie viel Menge wie weit verschoben werden muss, und wächst mit der Verschiebung. Die **Kullback-Leibler-Divergenz** wird unendlich, sobald an einer Stelle etwas liegt, wo das andere Profil nichts hat. Außerdem ändert das Raster die Zahl, und hinter dem Wort „Sinkhorn-Distanz“ stehen fünf verschiedene Größen.
+Zwei Tagesprofile der Nachfrage sind fast gleich, das zweite nur um einige Stunden verschoben. Wie weit liegen sie auseinander? Die Demo stellt dieselbe Verschiebung mehreren **Maßen** gegenüber. Manche zählen nur, wie viel an derselben Stelle übereinanderliegt. Bei zwei Rechteckprofilen zeigen sie, sobald nichts mehr übereinanderliegt, bei jeder weiteren Verschiebung denselben Wert; bei zwei Hügeln steigen sie und fallen wieder. Der **Wasserstein-Abstand** fragt dagegen, wie viel Menge wie weit verschoben werden muss, und wächst mit der Verschiebung. Die **Kullback-Leibler-Divergenz** wird unendlich, sobald an einer Stelle etwas liegt, wo das andere Profil nichts hat. Außerdem ändert das Raster die Zahl, und unter Namen wie „Sinkhorn-Distanz“ stehen in der Fachliteratur verschiedene Zahlen; die Demo rechnet fünf davon, V-a bis V-e.
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/abstand-zwischen-verteilungen-erklaert.html)
         """
@@ -115,8 +115,8 @@ with st.expander("So rechnen die Abstände", expanded=True):
    **W2²** verwendet die Kosten (Stunden)² und wird über die **Quantilfunktionen** gerechnet.
 2. **TV**, **KS**, **JS** und **KL** vergleichen die Zellenwerte statt der Lage: TV $= \\tfrac12\\sum_k |p_k - q_k|$, KS $= \\max_k |F_k - G_k|$, KL ist unendlich, sobald eine Zelle in $p$ gefüllt und in $q$ leer ist.
    Die **Glättung** (englisch smoothing) $g$ addiert $g$ in Zähler und Nenner jeder Zelle; die Zahl hängt dann an $g$.
-3. **„Sinkhorn-Distanz“** nennt in der Literatur fünf Größen: **V-a** die Kosten unter der Nebenbedingung $\\mathrm{KL}(P \\,\\|\\, a b^{\\top}) \\le \\alpha$ (Cuturi 2013, Definition 1), **V-b** die Kosten $\\langle C, P_\\varepsilon\\rangle$
-   unter dem weichen Plan, **V-c** die zentrierte Größe $2W(a,b) - W(a,a) - W(b,b)$ mit $W$ = V-b (Genevay u. a. 2018), **V-d** die zentrierte Größe $S_\\varepsilon$ mit Faktor ½ und Entropieterm (Feydy u. a. 2019),
+3. Unter Namen wie **„Sinkhorn-Distanz“** stehen in der Literatur verschiedene Größen; die Demo rechnet fünf: **V-a** die Kosten unter der Nebenbedingung $\\mathrm{KL}(P \\,\\|\\, a b^{\\top}) \\le \\alpha$ (Cuturi 2013, Definition 1, dort „Sinkhorn distance“), **V-b** die Kosten $\\langle C, P_\\varepsilon\\rangle$
+   unter dem weichen Plan (Cuturi nennt sie später ebenfalls so), **V-c** die zentrierte Größe $2W(a,b) - W(a,a) - W(b,b)$ mit $W$ = V-b (Genevay u. a. 2018, „Sinkhorn loss“), **V-d** die zentrierte Größe $S_\\varepsilon$ mit Faktor ½ und Entropieterm (Feydy u. a. 2019, „Sinkhorn divergence“),
    **V-e** den Wert mit Entropieterm ohne Zentrieren. Jede Zahl der Demo nennt die Verwendung. Die Skala heißt $\\varepsilon/D$ mit $D$ = Median von W2² über die Paare der gezeigten Menge.
         """
     )
@@ -375,7 +375,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 - Tagesprofile liegen auf einem Raster von 24, 48 oder 96 Zellen; die Zellenmitten sind $(k + \\tfrac12)\\,h$. Die Zellenlage ist Teil der Konvention: Punktproben einer Dichte an den Zellenmitten geben andere TV-Werte als an den Zellgrenzen.
 - Kosten in Experiment 4: $(\\Delta t)^2$ durch den größten Wert geteilt (max C = 1). W2² in Stunden² ist der Wert mal das Quadrat des größten Abstands der Zellenmitten.
 - Eine **Familie** von Verteilungen: Mischungen von 1 bis 3 Gauß-Hügeln mit Breite 0,72 bis 2,4 Stunden. Kästen, Spitzen und schwere Ränder in Experiment 4 sind nicht gemessen.
-- Zufall aus dem Hausgenerator SplitMix64; die Stichproben in Experiment 3 und 5 benutzen Box-Muller mit numpy-Funktionen (in der letzten Binärstelle plattformabhängig; ein Einfluss auf die Zählungen ist nur in Grenzfällen zu erwarten und auf einer zweiten Plattform nicht geprüft).
+- Zufall aus dem Hausgenerator SplitMix64; die Stichproben in Experiment 3 und 5 benutzen Box-Muller mit numpy-Funktionen (in der letzten Binärstelle plattformabhängig; ein Einfluss auf die Zählungen ist nur in Grenzfällen zu erwarten; ein Test vergleicht die Tabellen der README im Linux-Lauf der CI wörtlich mit der Rechnung).
 
 **Grenzen.**
 - Alle Aussagen gelten in diesem Modell, bei diesen Parametern und mit der genannten Zähleinheit (Paare, Verteilungen, Tripel, Zufalls-Seeds). Eine Zahl über „die Familie“ ist ein Wert einer Verteilungsmenge; die Tabelle zu fünf Mengen zeigt die Streuung.
@@ -387,7 +387,7 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 
 **Bekannte Probleme und Unsicherheiten.**
 - Die Sinkhorn-Läufe haben bei kleinem ε/D wenige Paare mit fast getrennten Trägern, für die die Iteration sehr lange läuft; die Tabelle nennt, wie viele Läufe die Grenze von 200 000 Durchläufen erreichten.
-- Unter ε/D = 0,3 bieten die Regler nichts an: einzelne Paare mit fast getrennten Trägern brauchen dort sehr viele Durchläufe; gemessen bei ε/D = 0,1 (Verteilungsmenge 1, ein Kern, bei gleichzeitiger anderer Last des Rechners) dauert die Rechnung bis etwa eine Minute, und mehrere Läufe erreichen die Grenze von 200 000 Durchläufen. Bei noch kleinerem ε (unter ε = 1/690 bei größtem Kostenwert 1) unterläuft float64 im Kern-Bereich (K = exp(−C/ε) wird 0), die Demo meldet das statt falsch zu rechnen.
+- Unter ε/D = 0,3 bieten die Regler nichts an: einzelne Paare mit fast getrennten Trägern brauchen dort sehr viele Durchläufe; gemessen bei ε/D = 0,1 (Verteilungsmenge 1, ein Kern, bei gleichzeitiger anderer Last des Rechners) dauert die Rechnung bis etwa eine Minute, und mehrere Läufe erreichen die Grenze von 200 000 Durchläufen. Bei noch kleinerem ε (unter ε = 1/690 bei größtem Kostenwert 1) fällt K = exp(−C/ε) unter die Sicherheitsgrenze 1e-300 der Demo; sie meldet das als Fehler, statt nahe am Unterlauf von float64 weiterzurechnen.
 - Die Oberfläche ist nicht mit echten Mausklicks im Browser durchgeklickt (AppTest und Tests sehen Plotly nicht).
         """
     )
@@ -396,7 +396,7 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/abstand-zwischen-verteilungen-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind zwei Verteilungen $p$, $q$ auf $B$ Zellen mit Zellenmitten $t_k$ und Breite $h$ (Summe 1). Gesucht ist ein Abstand $d(p, q)$, der angibt, wie weit sie auseinanderliegen; hier werden W1, W2², TV, KS, KL, JS und fünf Verwendungen von „Sinkhorn-Distanz“ verglichen.
+**Lesehilfe.** Gegeben sind zwei Verteilungen $p$, $q$ auf $B$ Zellen mit Zellenmitten $t_k$ und Breite $h$ (Summe 1). Gesucht ist ein Abstand $d(p, q)$, der angibt, wie weit sie auseinanderliegen; hier werden W1, W2², TV, KS, KL, JS und fünf Größen rund um die „Sinkhorn-Distanz“ (V-a bis V-e) verglichen.
 
 | Symbol | Bedeutung |
 |---|---|
@@ -431,7 +431,7 @@ Bei $d = 1$ teilen beide Profile die Zellen 7 und 8, $\mathrm{TV} = \tfrac13$; d
 **Handbeispiel Treppe** (zwei Spitzen bei $\tfrac{3}{10}$ und $\tfrac{3137}{10000}$ des Tages, Zelle $= \lfloor x B \rfloor$): bei $B = 10, 20, 50$ liegen beide in der Zelle 3, 6, 15 und $W_1 = 0$; bei $B = 100$ in den Zellen 30 und 31 mit
 $W_1 = \tfrac{1}{100}$; bei $B = 500$ in den Zellen 150 und 156 mit $W_1 = \tfrac{6}{500}$, Fehler in Zellenbreiten $\tfrac{0{,}0137 - 0{,}012}{0{,}002} = \tfrac{17}{20}$.
 
-**Fünf Verwendungen von „Sinkhorn-Distanz“.** Mit dem weichen Plan $P_\varepsilon$ (minimiert $\langle C, P\rangle + \varepsilon\,\mathrm{KL}(P \,\|\, a b^{\top})$ unter den Randverteilungen) und $\mathrm{OT}_\varepsilon(a, b) = \langle C, P_\varepsilon\rangle + \varepsilon\,\mathrm{KL}(P_\varepsilon \,\|\, a b^{\top})$:
+**Fünf Größen rund um die „Sinkhorn-Distanz“.** Mit dem weichen Plan $P_\varepsilon$ (minimiert $\langle C, P\rangle + \varepsilon\,\mathrm{KL}(P \,\|\, a b^{\top})$ unter den Randverteilungen) und $\mathrm{OT}_\varepsilon(a, b) = \langle C, P_\varepsilon\rangle + \varepsilon\,\mathrm{KL}(P_\varepsilon \,\|\, a b^{\top})$:
 
 $$\text{V-a: } \min_{P \in U(a, b),\ \mathrm{KL}(P \| a b^{\top}) \le \alpha} \langle C, P\rangle$$
 
@@ -459,9 +459,9 @@ Der erwartete CRPS ist das Quadrat der L2-Norm der Verteilungsfunktionsdifferenz
 
 **Literatur** (nur so zitiert, wie gelesen): Cuturi (2013), *Sinkhorn distances: lightspeed computation of optimal transportation distances*, arXiv 1306.0895 (Fassung v1); Genevay, Peyré, Cuturi (2018), *Learning generative models with Sinkhorn
 divergences*, arXiv 1706.00292; Feydy u. a. (2019), *Interpolating between optimal transport and MMD using Sinkhorn divergences*, arXiv 1810.08278; Arjovsky, Chintala, Bottou (2017), *Wasserstein GAN*, arXiv 1701.07875 (Beispiel 1);
-Vershik (2005), *Kantorovich metric: initial history and little-known applications*, arXiv math/0503035; Kolouri u. a. (2019), *Generalized sliced Wasserstein distances*, arXiv 1902.00434 (Gleichung 3); Resin u. a., *Shift-dispersion
-decompositions of Wasserstein and Cramér distances*, arXiv 2408.09770 v3 (Preprint, Auszug gelesen, nicht nachgerechnet). Peyré, Cuturi (2019), *Computational Optimal Transport*: ab Kapitel 4 nicht gelesen. Die Formeln für TV, KS, KL, JS und die Quantilformel sind Lehrstoff;
-die Kreisformel für W1 ist aus dem Gedächtnis und an einem Linearprogramm geprüft, nicht aus einer gelesenen Quelle.
+Vershik (2005), *Kantorovich metric: initial history and little-known applications*, arXiv math/0503035; Peyré, Cuturi (2019), *Computational Optimal Transport*, arXiv 1803.00567 (Bemerkungen 2.30 und 2.31: eindimensionaler Fall
+über Verteilungs- und Quantilfunktionen, Gauß-Verteilungen; Definition 4.1); Rabin, Delon, Gousseau, *Transportation distances on the circle and applications*, arXiv 0906.5499 (Abschnitt 2.2, Gleichung 12: W1 auf dem Kreis über den Median
+der Differenz der Verteilungsfunktionen). Die Formeln für TV, KS, KL und JS sind Lehrstoff; die Kreisformel prüft die Demo zusätzlich an einem Linearprogramm.
         """
     )
 

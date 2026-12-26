@@ -201,9 +201,9 @@ def test_readme_und_app_sagen_zur_konstante_ein_sechstel_nicht_mehr_nur_verschob
 
 def test_readme_nennt_die_grenzen_der_verifikation_und_der_plattform_genau():
     assert "(6 Zufallsinstanzen mit 5 Zellen, α = 0,5 und erweitertem ε-Bereich von 0,002 bis 50, nicht in der Konfiguration der App;" in README and "(6 Paare;" not in README
-    assert "ohne Einfluss auf die Zählungen" not in README and "auf einer zweiten Plattform nicht geprüft" in README
+    assert "ohne Einfluss auf die Zählungen" not in README and "im Linux-Lauf der CI wörtlich" in README and "auf einer zweiten Plattform nicht geprüft" not in README
     app = (ROOT / "app.py").read_text(encoding="utf-8")
-    assert "ohne Einfluss auf Zählungen" not in app and "auf einer zweiten Plattform nicht geprüft" in app
+    assert "ohne Einfluss auf Zählungen" not in app and "im Linux-Lauf der CI wörtlich" in app and "auf einer zweiten Plattform nicht geprüft" not in app
     assert "rechnet nur die Menge 1 bei ε/D = 8 und 1 neu nach" in README and "der Test vergleicht die Spannen und Zählungen über die Mengen 1 bis 5 mit dieser Datei" in README
 
 
